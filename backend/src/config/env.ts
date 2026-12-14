@@ -25,7 +25,7 @@ const EnvSchema = z.object({
   FRONTEND_URL: z.string().default('https://musk-mine.vercel.app'),
 
   TREASURY_TON_ADDRESS: z.string().default(''),
-  TON_API_BASE_URL: z.string().default('https://toncenter.com/api/v2'),
+  TON_API_BASE_URL: z.string().default('https://toncenter.com/api/v3'),
   TON_API_KEY: z.string().default(''),
   USDT_TON_MASTER: z.string().default('EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs'),
 
@@ -35,7 +35,7 @@ const EnvSchema = z.object({
   USDT_TRC20_CONTRACT: z.string().default('TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'),
 
   TREASURY_BEP20_ADDRESS: z.string().default(''),
-  BSC_RPC_URL: z.string().default(''),
+  BSC_RPC_URL: z.string().default('https://bsc-dataseed.binance.org'),
   USDT_BEP20_CONTRACT: z.string().default('0x55d398326f99059fF775485246999027B3197955'),
   MIN_DEPOSIT_CONFIRMATIONS: z.coerce.number().int().min(1).default(3),
 

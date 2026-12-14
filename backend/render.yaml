@@ -30,5 +30,17 @@ services:
         sync: false
       - key: FRONTEND_URL
         value: https://musk-mine.vercel.app
+      - key: TREASURY_TON_ADDRESS
+        value: UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR
+      - key: TON_API_BASE_URL
+        value: https://toncenter.com/api/v3
+      - key: TREASURY_TRC20_ADDRESS
+        value: TJLEgXHdGG3fxwn1UiHvpDoqz29FmJshCv
+      - key: TRONGRID_API_BASE_URL
+        value: https://api.trongrid.io
+      - key: TREASURY_BEP20_ADDRESS
+        value: 0xc25C9522eD01EC3C857d44133F33F7A765aB7eB1
+      - key: BSC_RPC_URL
+        value: https://bsc-dataseed.binance.org
       - key: LOG_LEVEL
         value: info

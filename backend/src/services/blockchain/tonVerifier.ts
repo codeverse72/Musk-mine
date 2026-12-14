@@ -7,14 +7,14 @@ import {
 } from './types.js';
 
 /**
- * TON USDT Jetton transfer verifier via TON Center HTTP API v2.
- * Fails closed (`UNAVAILABLE`) unless TREASURY_TON_ADDRESS and TON_API_KEY are configured.
+ * TON USDT Jetton transfer verifier via TON Center API v3 (`/jetton/transfers`).
+ * Requires TREASURY_TON_ADDRESS; TON_API_KEY is optional (recommended for higher rate limits).
  */
 export class TonUsdtVerifier implements ChainPaymentVerifier {
   public readonly networkId = 'ton';
 
   public isConfigured(): boolean {
-    return Boolean(env.TREASURY_TON_ADDRESS && env.TON_API_BASE_URL && env.TON_API_KEY);
+    return Boolean(env.TREASURY_TON_ADDRESS && env.TON_API_BASE_URL);
   }
 
   public async verifyTransfer(
@@ -30,12 +30,22 @@ export class TonUsdtVerifier implements ChainPaymentVerifier {
     }
 
     try {
-      const url = new URL(`${env.TON_API_BASE_URL.replace(/\/+$/, '')}/getTransactions`);
-      url.searchParams.set('address', input.expectedReceivingWallet);
-      url.searchParams.set('limit', '20');
-      url.searchParams.set('api_key', env.TON_API_KEY);
+      const base = env.TON_API_BASE_URL.replace(/\/+$/, '').replace(/\/api\/v2$/i, '/api/v3');
+      const url = new URL(`${base}/jetton/transfers`);
+      url.searchParams.set('owner_address', input.expectedReceivingWallet);
+      url.searchParams.set('jetton_master', input.expectedTokenContract);
+      url.searchParams.set('direction', 'in');
+      url.searchParams.set('limit', '25');
 
-      const response = await fetch(url.toString(), { signal: AbortSignal.timeout(10_000) });
+      const headers: Record<string, string> = {};
+      if (env.TON_API_KEY) {
+        headers['X-API-Key'] = env.TON_API_KEY;
+      }
+
+      const response = await fetch(url.toString(), {
+        headers,
+        signal: AbortSignal.timeout(10_000),
+      });
       if (!response.ok) {
         return {
           available: false,
@@ -46,19 +56,22 @@ export class TonUsdtVerifier implements ChainPaymentVerifier {
       }
 
       const body = (await response.json()) as {
-        ok?: boolean;
-        result?: Array<{
-          transaction_id?: { hash?: string };
-          in_msg?: {
-            source?: string;
-            destination?: string;
-            value?: string;
-          };
+        jetton_transfers?: Array<{
+          transaction_hash?: string;
+          trace_id?: string;
+          source?: string;
+          destination?: string;
+          amount?: string;
+          transaction_aborted?: boolean;
+          jetton_master?: string;
         }>;
       };
 
-      const match = body.result?.find(
-        (tx) => tx.transaction_id?.hash?.toLowerCase() === input.txHash.toLowerCase(),
+      const targetHash = input.txHash.trim().toLowerCase();
+      const match = body.jetton_transfers?.find(
+        (tx) =>
+          tx.transaction_hash?.toLowerCase() === targetHash ||
+          tx.trace_id?.toLowerCase() === targetHash,
       );
 
       if (!match) {
@@ -66,18 +79,29 @@ export class TonUsdtVerifier implements ChainPaymentVerifier {
           available: true,
           verified: false,
           status: 'REJECTED',
-          reason: 'Transaction hash not found for configured TON receiving wallet',
+          reason: 'USDT Jetton transfer not found for configured TON receiving wallet',
         };
       }
 
-      // Note: Jetton internal transfer verification requires Jetton wallet indexing; fail closed unless verified
-      const nanoAmount = match.in_msg?.value ? D(match.in_msg.value).div(1_000_000) : D(0);
-      if (nanoAmount.lt(input.minAmountUsdt)) {
+      if (match.transaction_aborted) {
         return {
           available: true,
           verified: false,
           status: 'REJECTED',
-          reason: 'TON transfer amount below expected USDT amount or missing Jetton transfer proof',
+          reason: 'TON Jetton transfer was aborted on-chain',
+        };
+      }
+
+      // USDT on TON has 6 decimals
+      const usdtAmount = D(match.amount ?? '0').div(1_000_000);
+      if (usdtAmount.lt(input.minAmountUsdt)) {
+        return {
+          available: true,
+          verified: false,
+          status: 'REJECTED',
+          actualAmountUsdt: usdtAmount.toString(),
+          senderAddress: match.source,
+          reason: `Insufficient TON USDT amount (${usdtAmount.toString()} < ${input.minAmountUsdt})`,
         };
       }
 
@@ -85,8 +109,8 @@ export class TonUsdtVerifier implements ChainPaymentVerifier {
         available: true,
         verified: true,
         status: 'CONFIRMED',
-        actualAmountUsdt: nanoAmount.toString(),
-        senderAddress: match.in_msg?.source,
+        actualAmountUsdt: usdtAmount.toString(),
+        senderAddress: match.source,
         confirmations: input.minConfirmations,
       };
     } catch (err) {

@@ -62,20 +62,20 @@ const ROCKET_PAYMENT_NETWORKS = [
     id: 'ton',
     label: 'TON Network (USDT)',
     tokenContract: 'EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs',
-    treasuryAddress: 'UQConfigureViaBackendTreasury_TON',
-    memoNote: 'Include your account ID in the transaction comment when live.',
+    treasuryAddress: 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR',
+    memoNote: 'Include your account ID in the transaction comment when sending TON USDT.',
   },
   {
     id: 'trc20',
     label: 'TRON TRC-20 (USDT)',
     tokenContract: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',
-    treasuryAddress: 'TConfigureViaBackendTreasury_TRC20',
+    treasuryAddress: 'TJLEgXHdGG3fxwn1UiHvpDoqz29FmJshCv',
   },
   {
     id: 'bep20',
     label: 'BNB Smart Chain BEP-20 (USDT)',
     tokenContract: '0x55d398326f99059fF775485246999027B3197955',
-    treasuryAddress: '0xConfigureViaBackendTreasury_BEP20',
+    treasuryAddress: '0xc25C9522eD01EC3C857d44133F33F7A765aB7eB1',
   },
 ];
 

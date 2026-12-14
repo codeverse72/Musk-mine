@@ -14,7 +14,7 @@ export class Trc20UsdtVerifier implements ChainPaymentVerifier {
   public readonly networkId = 'trc20';
 
   public isConfigured(): boolean {
-    return Boolean(env.TREASURY_TRC20_ADDRESS && env.TRONGRID_API_BASE_URL && env.TRONGRID_API_KEY);
+    return Boolean(env.TREASURY_TRC20_ADDRESS && env.TRONGRID_API_BASE_URL);
   }
 
   public async verifyTransfer(
@@ -31,7 +31,10 @@ export class Trc20UsdtVerifier implements ChainPaymentVerifier {
 
     try {
       const base = env.TRONGRID_API_BASE_URL.replace(/\/+$/, '');
-      const headers: Record<string, string> = { 'TRON-PRO-API-KEY': env.TRONGRID_API_KEY };
+      const headers: Record<string, string> = {};
+      if (env.TRONGRID_API_KEY) {
+        headers['TRON-PRO-API-KEY'] = env.TRONGRID_API_KEY;
+      }
 
       const eventsResp = await fetch(`${base}/v1/transactions/${encodeURIComponent(input.txHash)}/events`, {
         headers,

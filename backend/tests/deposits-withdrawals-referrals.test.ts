@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MemoryRepository } from '../src/database/memoryRepository.js';
 import { AdminService } from '../src/services/admin.service.js';
 import { Bep20UsdtVerifier } from '../src/services/blockchain/bep20Verifier.js';
+import { TonUsdtVerifier } from '../src/services/blockchain/tonVerifier.js';
 import { ChainPaymentVerificationInput, ChainPaymentVerificationResult, ChainPaymentVerifier, ChainVerifierRegistry } from '../src/services/blockchain/index.js';
 import { DepositService } from '../src/services/deposit.service.js';
 import { ReferralService } from '../src/services/referral.service.js';
@@ -184,6 +185,63 @@ describe('Deposits, Blockchain Verification, Withdrawals & Referrals', () => {
       });
       expect(wrongContract.verified).toBe(false);
       expect(wrongContract.status).toBe('REJECTED');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('validates TON Jetton USDT verifier against valid and underpaid transfers via mocked TON Center v3', async () => {
+    const { env } = await import('../src/config/env.js');
+    env.TREASURY_TON_ADDRESS = 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR';
+    env.TON_API_BASE_URL = 'https://toncenter.com/api/v3';
+    const verifier = new TonUsdtVerifier();
+
+    const originalFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = (async () =>
+        new Response(
+          JSON.stringify({
+            jetton_transfers: [
+              {
+                transaction_hash: 'ton_hash_valid_2usdt',
+                source: 'UQSenderWallet',
+                destination: 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR',
+                amount: '2000000',
+                transaction_aborted: false,
+              },
+              {
+                transaction_hash: 'ton_hash_underpaid',
+                source: 'UQSenderWallet',
+                destination: 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR',
+                amount: '1000000',
+                transaction_aborted: false,
+              },
+            ],
+          }),
+          { status: 200 },
+        )) as typeof fetch;
+
+      const valid = await verifier.verifyTransfer({
+        networkId: 'ton',
+        txHash: 'ton_hash_valid_2usdt',
+        expectedReceivingWallet: 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR',
+        expectedTokenContract: 'EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs',
+        minAmountUsdt: '2',
+        minConfirmations: 3,
+      });
+      expect(valid.verified).toBe(true);
+      expect(valid.actualAmountUsdt).toBe('2');
+
+      const underpaid = await verifier.verifyTransfer({
+        networkId: 'ton',
+        txHash: 'ton_hash_underpaid',
+        expectedReceivingWallet: 'UQBGdgDogsxtpbFIvzAFnIByU3E3PlXsdkt_xyuG4S-gzvgR',
+        expectedTokenContract: 'EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs',
+        minAmountUsdt: '2',
+        minConfirmations: 3,
+      });
+      expect(underpaid.verified).toBe(false);
+      expect(underpaid.status).toBe('REJECTED');
     } finally {
       globalThis.fetch = originalFetch;
     }
