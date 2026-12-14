@@ -1,0 +1,6 @@
+{
+  "name": "MUSK MINE",
+  "description": "Futuristic space-mining Telegram Mini App where users mine MUSK tokens, upgrade orbital rockets, manage energy, sell tokens, and unlock withdrawals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Official MUSK MINE Brand Palette */
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-blue: #005288;
+    --color-blue-hover: #0066A8;
+    --color-blue-text: #4EA1D8;
+    --color-blue-tint: rgba(0, 82, 136, 0.18);
+    --color-silver: #A7A9AC;
+
+    /* Semantic Surface & Typography Tokens */
+    --background-primary: var(--color-black);
+    --background-card: #101010;
+    --background-elevated: #161616;
+    --background-input: #080808;
+
+    --text-primary: var(--color-white);
+    --text-secondary: var(--color-silver);
+
+    --accent-primary: var(--color-blue);
+    --accent-hover: var(--color-blue-hover);
+    --accent-text: var(--color-blue-text);
+    --accent-tint: var(--color-blue-tint);
+
+    --border-primary: rgba(167, 169, 172, 0.28);
+    --border-strong: rgba(167, 169, 172, 0.52);
+    --border-accent: var(--color-blue);
+
+    --status-danger-bg: #1B0B0D;
+    --status-danger-border: rgba(220, 38, 38, 0.48);
+    --status-danger-text: #FCA5A5;
+
+    /* Telegram Viewport & Safe Area */
+    --tg-viewport-height: 100vh;
+    --tg-viewport-stable-height: 100vh;
+    --tg-safe-top: env(safe-area-inset-top, 0px);
+    --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    /* Typography */
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, var(--tg-safe-bottom));
+}
+
+.pt-safe {
+  padding-top: var(--tg-safe-top);
+}
+
+/* GPU-friendly Flight & Propulsion Keyframes */
+@keyframes rocket-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes rocket-tilt {
+  0%, 100% {
+    transform: translate3d(0px, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-3px, 0, 0) rotate(-0.8deg);
+  }
+  75% {
+    transform: translate3d(3px, 0, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes engine-flame {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scaleY(0.94) scaleX(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scaleY(1.08) scaleX(1.03);
+  }
+}
+
+@keyframes exhaust-particles {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--exhaust-dx, 0px), 72px, 0) scale(0.3);
+  }
+}
+
+@keyframes space-particles {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 320px, 0);
+  }
+}
+
+@keyframes energy-wave {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.22);
+  }
+}
+
+@keyframes thruster-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scaleY(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.04);
+  }
+}
+
+@keyframes power-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-rocket-float {
+  animation: rocket-float 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+.animate-rocket-tilt {
+  animation: rocket-tilt 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-engine-flame {
+  animation: engine-flame 0.28s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.animate-exhaust-particles {
+  animation: exhaust-particles var(--exhaust-dur, 0.9s) linear infinite;
+  animation-delay: var(--exhaust-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-space-particles {
+  animation: space-particles var(--space-dur, 4.5s) linear infinite;
+  animation-delay: var(--space-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-energy-wave {
+  animation: energy-wave 2.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-thruster-pulse {
+  animation: thruster-pulse 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-power-indicator {
+  animation: power-pulse 1.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rocket-float,
+  .animate-rocket-tilt,
+  .animate-engine-flame,
+  .animate-exhaust-particles,
+  .animate-space-particles,
+  .animate-energy-wave,
+  .animate-thruster-pulse,
+  .animate-power-indicator {
+    animation: none !important;
+  }
+}
