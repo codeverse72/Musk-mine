@@ -69,6 +69,7 @@ export function createApp(options?: CreateAppOptions): { app: Express; repo: Rep
       database: {
         ok: db.ok,
         mode: db.mode,
+        ...(db.ok || !db.error ? {} : { error: db.error }),
       },
       timestamp: new Date().toISOString(),
     });

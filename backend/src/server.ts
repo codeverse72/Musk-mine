@@ -1,6 +1,9 @@
+import dns from 'node:dns';
 import { createApp } from './app.js';
 import { env, logger } from './config/env.js';
 import { closeDatabaseConnections } from './config/supabase.js';
+
+dns.setDefaultResultOrder('ipv4first');
 
 const { app } = createApp();
 
