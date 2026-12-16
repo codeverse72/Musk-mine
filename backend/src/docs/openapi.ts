@@ -2,10 +2,10 @@ export function buildOpenApiSpec() {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'MUSK MINE Backend API',
+      title: 'MUSK LABS Backend API',
       version: '1.0.0',
       description:
-        'Production REST API for MUSK MINE Telegram Mini App: Telegram HMAC auth, timestamp-settled mining & energy, rockets, USD/MUSK accounting, blockchain deposit verification, withdrawals, referrals, immutable ledger, and admin controls.',
+        'Production REST API for MUSK LABS Telegram Mini App: Telegram HMAC auth, timestamp-settled mining & energy, rockets, USD/MUSK accounting, blockchain deposit verification, withdrawals, referrals, immutable ledger, and admin controls.',
     },
     servers: [{ url: '/api/v1', description: 'Versioned API v1' }],
     components: {

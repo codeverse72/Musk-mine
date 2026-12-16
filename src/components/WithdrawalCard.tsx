@@ -199,8 +199,8 @@ export const WithdrawalCard: React.FC = () => {
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
                 Complete a one-time ${requiredUsdt} USDT verification deposit. After successful
-                verification, the ${refundCreditUsd} will be instantly credited back to your Musk
-                Mine USD balance.
+                verification, the ${refundCreditUsd} will be instantly credited back to your MUSK
+                LABS USD balance.
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export const WithdrawalCard: React.FC = () => {
                 not a withdrawal fee
               </strong>
               . Upon on-chain confirmation by the backend, ${refundCreditUsd}.00 USD is credited
-              directly back into your Musk Mine USD balance and withdrawals are activated.
+              directly back into your MUSK LABS USD balance and withdrawals are activated.
             </span>
           </div>
 

@@ -79,13 +79,13 @@ describe('Security, Authentication, Concurrency & Admin Controls', () => {
     // Bootstrap SUPER_ADMIN
     const bootRes = await request(app).post('/api/v1/admin/auth/bootstrap').send({
       setupSecret: env.ADMIN_SETUP_SECRET,
-      email: 'super@muskmine.test',
+      email: 'super@musklabs.test',
       password: 'SuperSecurePassword123!',
     });
     expect(bootRes.status).toBe(201);
 
     const adminLoginRes = await request(app).post('/api/v1/admin/auth/login').send({
-      email: 'super@muskmine.test',
+      email: 'super@musklabs.test',
       password: 'SuperSecurePassword123!',
     });
     expect(adminLoginRes.status).toBe(200);

@@ -1,6 +1,6 @@
-# MUSK MINE — Production Backend
+# MUSK LABS — Production Backend
 
-Node.js, TypeScript, Express, and Supabase PostgreSQL backend for the **MUSK MINE** Telegram Mini App.
+Node.js, TypeScript, Express, and Supabase PostgreSQL backend for the **MUSK LABS** Telegram Mini App.
 
 ---
 

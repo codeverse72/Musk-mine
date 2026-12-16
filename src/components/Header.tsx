@@ -1,11 +1,12 @@
 import React from 'react';
 import { Settings } from 'lucide-react';
+import { APP_NAME } from '../config/constants';
 import { useApp } from '../context/AppContext';
 
 export const Header: React.FC = () => {
   const { user, setSettingsOpen } = useApp();
 
-  const initials = (user?.displayName || 'MM')
+  const initials = (user?.displayName || 'ML')
     .split(' ')
     .map((part) => part[0])
     .join('')
@@ -37,7 +38,7 @@ export const Header: React.FC = () => {
             </svg>
           </div>
           <span className="font-display text-base sm:text-lg font-bold tracking-wider text-[var(--text-primary)] whitespace-nowrap">
-            MUSK MINE
+            {APP_NAME}
           </span>
         </div>
 

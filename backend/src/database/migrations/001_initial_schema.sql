@@ -1,4 +1,4 @@
--- MUSK MINE Production PostgreSQL / Supabase Schema
+-- MUSK LABS Production PostgreSQL / Supabase Schema
 -- All financial values use NUMERIC/DECIMAL (never floating-point).
 -- All timestamps use TIMESTAMPTZ.
 

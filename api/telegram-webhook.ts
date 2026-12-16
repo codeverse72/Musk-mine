@@ -46,10 +46,10 @@ async function sendLaunchPrompt(
   launchUrl: string,
   hasReferral: boolean,
 ): Promise<void> {
-  const greeting = firstName ? `Welcome, ${firstName}!` : 'Welcome to MUSK MINE!';
+  const greeting = firstName ? `Welcome, ${firstName}!` : 'Welcome to MUSK LABS!';
   const text = hasReferral
-    ? `${greeting}\n\nYour referral invite is attached. Tap below to launch the MUSK MINE orbital mining mini app.`
-    : `${greeting}\n\nTap below to launch the MUSK MINE orbital mining mini app, upgrade rockets, and mine MUSK tokens.`;
+    ? `${greeting}\n\nYour referral invite is attached. Tap below to launch the MUSK LABS orbital mining mini app.`
+    : `${greeting}\n\nTap below to launch the MUSK LABS orbital mining mini app, upgrade rockets, and mine MUSK tokens.`;
 
   const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: 'POST',
@@ -61,7 +61,7 @@ async function sendLaunchPrompt(
         inline_keyboard: [
           [
             {
-              text: 'Launch MUSK MINE',
+              text: 'Launch MUSK LABS',
               web_app: { url: launchUrl },
             },
           ],

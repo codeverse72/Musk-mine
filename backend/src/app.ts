@@ -64,7 +64,7 @@ export function createApp(options?: CreateAppOptions): { app: Express; repo: Rep
     const db = await checkDatabaseHealth();
     res.status(db.ok ? 200 : 503).json({
       status: db.ok ? 'ok' : 'degraded',
-      service: 'musk-mine-backend',
+      service: 'musk-labs-backend',
       environment: env.NODE_ENV,
       database: {
         ok: db.ok,

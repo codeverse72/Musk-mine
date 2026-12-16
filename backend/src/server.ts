@@ -10,7 +10,7 @@ const { app } = createApp();
 const server = app.listen(env.PORT, env.HOST, () => {
   logger.info(
     { port: env.PORT, host: env.HOST, env: env.NODE_ENV },
-    'MUSK MINE backend server listening',
+    'MUSK LABS backend server listening',
   );
 });
 

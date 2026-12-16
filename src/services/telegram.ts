@@ -1,3 +1,5 @@
+import { APP_NAME } from '../config/constants';
+
 export interface TelegramWebAppUser {
   id: number;
   first_name: string;
@@ -166,7 +168,7 @@ export function shareReferralOnTelegram(referralLink: string, text: string): voi
     return;
   }
   if (navigator.share) {
-    navigator.share({ title: 'MUSK MINE', text, url: referralLink }).catch(() => {
+    navigator.share({ title: APP_NAME, text, url: referralLink }).catch(() => {
       window.open(shareUrl, '_blank', 'noopener,noreferrer');
     });
     return;

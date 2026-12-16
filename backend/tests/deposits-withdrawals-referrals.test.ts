@@ -255,7 +255,7 @@ describe('Deposits, Blockchain Verification, Withdrawals & Referrals', () => {
 
     const admin = await repo.withTransaction((tx) =>
       tx.createAdminUser({
-        email: 'finance@muskmine.test',
+        email: 'finance@musklabs.test',
         passwordHash: hashPassword('StrongPassword123!'),
         role: 'FINANCE',
         totpSecret: null,

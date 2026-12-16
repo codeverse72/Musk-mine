@@ -67,7 +67,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     const message =
       err instanceof DOMException && err.name === 'AbortError'
         ? 'Backend request timed out.'
-        : 'Unable to reach MUSK MINE backend service.';
+        : 'Unable to reach MUSK LABS backend service.';
     throw new ApiClientError(message, { isNetworkError: true });
   } finally {
     clearTimeout(timeout);

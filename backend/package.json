@@ -1,7 +1,7 @@
 {
-  "name": "musk-mine-backend",
+  "name": "musk-labs-backend",
   "version": "1.0.0",
-  "description": "Production Node.js, Express, TypeScript, and Supabase PostgreSQL backend for the MUSK MINE Telegram Mini App.",
+  "description": "Production Node.js, Express, TypeScript, and Supabase PostgreSQL backend for the MUSK LABS Telegram Mini App.",
   "private": true,
   "type": "module",
   "scripts": {

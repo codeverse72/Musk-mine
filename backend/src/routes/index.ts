@@ -45,7 +45,7 @@ export function createRootRouter(
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>MUSK MINE API Docs</title>
+    <title>MUSK LABS API Docs</title>
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
   </head>
   <body>

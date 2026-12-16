@@ -1,4 +1,4 @@
-export const APP_NAME = 'MUSK MINE';
+export const APP_NAME = 'MUSK LABS';
 
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 
@@ -40,6 +40,6 @@ export const REQUIRED_VERIFIED_REFERRALS = 20;
 export const DEFAULT_MIN_WITHDRAWAL_USDT = 5;
 
 export const STORAGE_KEYS = {
-  MOCK_STATE: 'musk_mine_dev_state_v1',
-  SETTINGS: 'musk_mine_settings_v1',
+  MOCK_STATE: 'musk_labs_dev_state_v1',
+  SETTINGS: 'musk_labs_settings_v1',
 } as const;

@@ -246,7 +246,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setConnectionStatus('connected');
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : 'Unable to connect to MUSK MINE backend.';
+        err instanceof Error ? err.message : 'Unable to connect to MUSK LABS backend.';
       setConnectionStatus('disconnected');
       setConnectionError(message);
     } finally {

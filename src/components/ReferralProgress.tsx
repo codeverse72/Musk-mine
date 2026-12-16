@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, Send, Users } from 'lucide-react';
-import { REQUIRED_VERIFIED_REFERRALS } from '../config/constants';
+import { APP_NAME, REQUIRED_VERIFIED_REFERRALS, TELEGRAM_BOT_USERNAME } from '../config/constants';
 import { useApp } from '../context/AppContext';
 import { useTelegram } from '../hooks/useTelegram';
 import { calculateReferralProgress } from '../utils/calculations';
@@ -14,7 +14,7 @@ export const ReferralProgress: React.FC = () => {
   const requiredCount = referralInfo?.requiredCount ?? REQUIRED_VERIFIED_REFERRALS;
   const remaining = Math.max(0, requiredCount - verifiedCount);
   const progressPct = calculateReferralProgress(verifiedCount, requiredCount);
-  const referralLink = referralInfo?.referralLink ?? 'https://t.me/MuskMineBot';
+  const referralLink = referralInfo?.referralLink ?? `https://t.me/${TELEGRAM_BOT_USERNAME}`;
 
   const handleCopy = async () => {
     try {
@@ -32,7 +32,7 @@ export const ReferralProgress: React.FC = () => {
     haptic('light');
     shareReferral(
       referralLink,
-      'Join MUSK MINE on Telegram and start mining MUSK tokens with orbital rockets!',
+      `Join ${APP_NAME} on Telegram and start mining MUSK tokens with orbital rockets!`,
     );
   };
 
