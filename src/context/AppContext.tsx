@@ -308,6 +308,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const res = await apiClient.purchaseRocket(payload);
 
+        if (res.purchase.status === 'Confirmed') {
+          setMining(res.mining);
+          setEnergy(res.energy);
+          setUser((prev) => (prev ? { ...prev, level: res.userLevel } : prev));
+        }
+
         // Refresh authoritative balances, mining rate, and ledger from backend
         const [freshMining, freshEnergy, freshSelling, freshEligibility, freshPurchases] =
           await Promise.all([
@@ -327,6 +333,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setSelectedUpgradeRocket(null);
 
         if (res.purchase.status === 'Confirmed') {
+          setActiveTab('fly');
           showToast('success', `${res.purchase.rocketName} purchased and activated!`);
         } else {
           showToast(
@@ -342,7 +349,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsSubmitting(false);
       }
     },
-    [connectionStatus, showToast],
+    [connectionStatus, setActiveTab, showToast],
   );
 
   const activateOwnedRocket = useCallback(
@@ -358,6 +365,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setEnergy(res.energy);
         setUser((prev) => (prev ? { ...prev, level: res.userLevel } : prev));
         setSelectedUpgradeRocket(null);
+        setActiveTab('fly');
         const activated = rockets.find((r) => r.id === rocketId);
         showToast('success', `${activated?.name ?? 'Rocket'} is now active!`);
         return true;
@@ -368,7 +376,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsSubmitting(false);
       }
     },
-    [connectionStatus, rockets, showToast],
+    [connectionStatus, rockets, setActiveTab, showToast],
   );
 
   const confirmTokenSale = useCallback(
@@ -402,7 +410,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsSubmitting(false);
       }
     },
-    [connectionStatus, showToast],
+    [connectionStatus, setActiveTab, showToast],
   );
 
   const submitDepositTx = useCallback(
@@ -427,7 +435,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsSubmitting(false);
       }
     },
-    [connectionStatus, showToast],
+    [connectionStatus, setActiveTab, showToast],
   );
 
   const submitWithdrawal = useCallback(
@@ -457,7 +465,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsSubmitting(false);
       }
     },
-    [connectionStatus, showToast],
+    [connectionStatus, setActiveTab, showToast],
   );
 
   const usdBalance = selling?.usdCreditBalance ?? withdrawalEligibility?.availableWithdrawalUsdt ?? 0;

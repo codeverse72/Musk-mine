@@ -8,19 +8,19 @@ INSERT INTO rockets (
   (
     'falcon-starter', 1, 1, 'Falcon Starter', 'Tier 1 · 1× Base Rig',
     0, 1, 30, 1000000, 10000, 1,
-    '/src/assets/images/falcon_starter_full_1797261530269.jpg', NULL,
+    '/src/assets/images/falcon_starter_full_1797261530269.png', NULL,
     'Single-core orbital rig outputting 1 GW (1,000,000 kW) virtual power for 30 MUSK/min.', TRUE
   ),
   (
     'falcon-x', 2, 2, 'Falcon X', 'Tier 2 · 1.5× Twin-Stage',
     1.99, 1.5, 45, 1500000, 15000, 1,
-    '/src/assets/images/rocket_falcon_x_1797160184144.jpg', NULL,
+    '/src/assets/images/rocket_falcon_x_1797160184144.png', NULL,
     'Titanium grid-fin booster delivering 1.5 GW virtual power and 45 MUSK/min.', TRUE
   ),
   (
     'falcon-heavy', 3, 3, 'Falcon Heavy', 'Tier 3 · 2× Triple-Core',
     4.99, 2, 60, 2000000, 20000, 1,
-    '/src/assets/images/rocket_falcon_heavy_1797160184518.jpg', NULL,
+    '/src/assets/images/rocket_falcon_heavy_1797160184518.png', NULL,
     'Three parallel brushed-steel booster cores outputting 2 GW power and 60 MUSK/min.', TRUE
   ),
   (
@@ -32,7 +32,7 @@ INSERT INTO rockets (
   (
     'starship-pro', 5, 5, 'Starship Pro', 'Tier 5 · 4× Interplanetary',
     19.99, 4, 120, 4000000, 40000, 1,
-    '/src/assets/images/rocket_starship_pro_1797160183656.jpg', NULL,
+    '/src/assets/images/rocket_starship_pro_1797160183656.png', NULL,
     'Mirror-polished spacecraft delivering 4 GW virtual power and 120 MUSK/min.', TRUE
   ),
   (
@@ -44,13 +44,13 @@ INSERT INTO rockets (
   (
     'mars-titan', 7, 7, 'Mars Titan', 'Tier 7 · 8× Heavy Cruiser',
     79.99, 8, 240, 8000000, 80000, 1,
-    '/src/assets/images/rocket_mars_titan_1797160185264.jpg', NULL,
+    '/src/assets/images/rocket_mars_titan_1797160185264.png', NULL,
     'Heavy industrial gunmetal cruiser generating 8 GW virtual power and 240 MUSK/min.', TRUE
   ),
   (
     'galactic-commander', 8, 8, 'Galactic Commander', 'Tier 8 · 12× Flagship',
     149.99, 12, 360, 12000000, 100000, 1,
-    '/src/assets/images/rocket_galactic_commander_1797160186595.jpg', NULL,
+    '/src/assets/images/rocket_galactic_commander_1797160186595.png', NULL,
     'Stealth carbon-titanium flagship outputting 12 GW virtual power and 360 MUSK/min.', TRUE
   )
 ON CONFLICT (id) DO UPDATE SET

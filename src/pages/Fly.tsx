@@ -25,6 +25,7 @@ export const Fly: React.FC = () => {
   const {
     mining,
     energy,
+    rockets,
     liveSnapshot,
     toggleMining,
     isActionDisabled,
@@ -32,7 +33,9 @@ export const Fly: React.FC = () => {
     setActiveTab,
   } = useApp();
 
-  const activeRocket = getRocketById(mining?.activeRocketId ?? 'falcon-starter');
+  const activeRocketId = mining?.activeRocketId ?? 'falcon-starter';
+  const activeRocket =
+    rockets.find((r) => r.id === activeRocketId) ?? getRocketById(activeRocketId);
   const multiplier = mining?.multiplier ?? activeRocket.multiplier;
   const baseSpeed = mining?.baseMiningRatePerMinute ?? BASE_MINING_SPEED_PER_MINUTE;
   const basePowerKw = mining?.basePowerKw ?? BASE_VIRTUAL_POWER_KW;
@@ -93,6 +96,7 @@ export const Fly: React.FC = () => {
           {/* CENTER HERO: Complete Uncropped Flying Rocket (~55–65% mobile stage) */}
           <div className="w-full my-2">
             <RocketArtwork
+              key={activeRocket.id}
               rocket={activeRocket}
               size="hero"
               animated={isActive}

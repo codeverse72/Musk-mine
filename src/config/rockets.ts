@@ -50,7 +50,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 1,
     energyConsumptionPerHour: 15,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/falcon_starter_full_1797261530269.jpg',
+    imagePath: '/src/assets/images/falcon_starter_full_1797261530269.png',
     description: 'Single-core orbital rig outputting 1 GW (1,000,000 kW) virtual power for 30 MUSK/min.',
   },
   {
@@ -64,7 +64,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 1.5,
     energyConsumptionPerHour: 20,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/rocket_falcon_x_1797160184144.jpg',
+    imagePath: '/src/assets/images/rocket_falcon_x_1797160184144.png',
     description: 'Titanium grid-fin booster delivering 1.5 GW virtual power and 45 MUSK/min.',
   },
   {
@@ -78,7 +78,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 2,
     energyConsumptionPerHour: 25,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/rocket_falcon_heavy_1797160184518.jpg',
+    imagePath: '/src/assets/images/rocket_falcon_heavy_1797160184518.png',
     description: 'Three parallel brushed-steel booster cores outputting 2 GW power and 60 MUSK/min.',
   },
   {
@@ -106,7 +106,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 4,
     energyConsumptionPerHour: 45,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/rocket_starship_pro_1797160183656.jpg',
+    imagePath: '/src/assets/images/rocket_starship_pro_1797160183656.png',
     description: 'Mirror-polished spacecraft delivering 4 GW virtual power and 120 MUSK/min.',
   },
   {
@@ -134,7 +134,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 8,
     energyConsumptionPerHour: 80,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/rocket_mars_titan_1797160185264.jpg',
+    imagePath: '/src/assets/images/rocket_mars_titan_1797160185264.png',
     description: 'Heavy industrial gunmetal cruiser generating 8 GW virtual power and 240 MUSK/min.',
   },
   {
@@ -148,7 +148,7 @@ const RAW_ROCKETS: RawRocketEntry[] = [
     multiplier: 12,
     energyConsumptionPerHour: 100,
     requiredLevel: 1,
-    imagePath: '/src/assets/images/rocket_galactic_commander_1797160186595.jpg',
+    imagePath: '/src/assets/images/rocket_galactic_commander_1797160186595.png',
     description: 'Stealth carbon-titanium flagship outputting 12 GW virtual power and 360 MUSK/min.',
   },
 ];

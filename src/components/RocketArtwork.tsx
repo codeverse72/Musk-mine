@@ -1,5 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getRocketById } from '../config/rockets';
 import { RocketConfig } from '../types';
+
+function resolveRocketImagePath(rocket: RocketConfig): string | undefined {
+  const raw = rocket.imagePath ?? getRocketById(rocket.id).imagePath;
+  if (!raw) return undefined;
+  if (raw.startsWith('/src/assets/images/') && /\.(jpe?g)$/i.test(raw)) {
+    return raw.replace(/\.(jpe?g)$/i, '.png');
+  }
+  return raw;
+}
 
 interface RocketArtworkProps {
   rocket: RocketConfig;
@@ -193,14 +203,19 @@ export const RocketArtwork: React.FC<RocketArtworkProps> = ({
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
-  const shouldRenderImage = Boolean(rocket.imagePath) && !imgFailed;
+  const imageSrc = resolveRocketImagePath(rocket);
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageSrc, rocket.id]);
+
+  const shouldRenderImage = Boolean(imageSrc) && !imgFailed;
   const isHorizontalShip = rocket.id === 'galactic-commander';
   const showPropulsion = animated && isActive;
 
   if (size === 'hero') {
     return (
       <div
-        className={`relative w-full h-[46vh] min-h-[300px] max-h-[460px] flex items-center justify-center select-none bg-[var(--color-black)] overflow-hidden ${className}`}
+        className={`relative w-full h-[46vh] min-h-[300px] max-h-[460px] flex items-center justify-center select-none bg-transparent overflow-hidden ${className}`}
       >
         {/* Subtle Moving Deep-Space Particles (GPU transform/opacity) */}
         {showPropulsion && (
@@ -253,12 +268,13 @@ export const RocketArtwork: React.FC<RocketArtworkProps> = ({
             <div className="relative h-[86%] w-full max-w-[280px] sm:max-w-[320px] flex items-center justify-center">
               {shouldRenderImage ? (
                 <img
-                  src={rocket.imagePath}
+                  key={imageSrc}
+                  src={imageSrc}
                   alt={`${rocket.name} spacecraft illustration`}
                   referrerPolicy="no-referrer"
                   loading="eager"
                   onError={() => setImgFailed(true)}
-                  className="w-full h-full object-contain drop-shadow-[0_0_18px_rgba(0,82,136,0.28)]"
+                  className="w-full h-full object-contain drop-shadow-[0_0_18px_rgba(0,82,136,0.38)]"
                 />
               ) : rocket.svgVariant === 'starship_explorer' ? (
                 <StarshipExplorerSvg isActive={showPropulsion} lowEnergy={lowEnergy} />
@@ -337,7 +353,7 @@ export const RocketArtwork: React.FC<RocketArtworkProps> = ({
 
   return (
     <div
-      className={`relative flex items-center justify-center select-none rounded-2xl bg-[var(--color-black)] p-1 ${compactSizeClass} ${className}`}
+      className={`relative flex items-center justify-center select-none rounded-2xl bg-transparent p-1 ${compactSizeClass} ${className}`}
     >
       <div
         className={`pointer-events-none absolute inset-2 rounded-full blur-xl transition-opacity duration-500 ${
@@ -354,12 +370,13 @@ export const RocketArtwork: React.FC<RocketArtworkProps> = ({
       >
         {shouldRenderImage ? (
           <img
-            src={rocket.imagePath}
+            key={imageSrc}
+            src={imageSrc}
             alt={`${rocket.name} spacecraft illustration`}
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-contain rounded-lg"
+            className="w-full h-full object-contain"
           />
         ) : rocket.svgVariant === 'starship_explorer' ? (
           <StarshipExplorerSvg isActive={isActive} lowEnergy={lowEnergy} />
